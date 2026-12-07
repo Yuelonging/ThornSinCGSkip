@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    目标框架必须是 net6.0。
+    原因：游戏用的 BepInEx 6.0.0-be.697 宿主是 .NET 6.0.7（见 BepInEx/LogOutput.log），
+    插件会被加载进这个运行时；如果用 net8.0 / net10.0，会因版本不兼容而加载失败。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>ThornSinTweaks</AssemblyName>
+    <RootNamespace>ThornSinTweaks</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+  </PropertyGroup>
+
+  <!--
+    引用说明（容易被忽略，一旦缺了会报 CS0012 / CS0234）：
+      BepInEx.Core / BepInEx.Unity.IL2CPP  插件基类与 IL2CPP 加载器
+      0Harmony                             HarmonyX，用来 patch IL2CPP 方法
+      Il2CppInterop.Runtime                ClassInjector、TryCast 等
+      Il2Cppmscorlib / Il2CppSystem / Il2CppSystem.Core
+                                           缺这三个会报「类型 Object 在未引用的程序集中定义」
+      Assembly-CSharp                      游戏逻辑（PlayerCtrl / GameManager / DialogueEvent ...）
+      UnityEngine.*                        引擎模块
+      Unity.InputSystem                    新输入系统（读按键要用）
+  -->
+  <ItemGroup>
+    <Reference Include="BepInEx.Core"><HintPath>..\..\BepInEx\core\BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>..\..\BepInEx\core\BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>..\..\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>..\..\BepInEx\core\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="Il2Cppmscorlib"><HintPath>..\..\BepInEx\interop\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppSystem"><HintPath>..\..\BepInEx\interop\Il2CppSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppSystem.Core"><HintPath>..\..\BepInEx\interop\Il2CppSystem.Core.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="Assembly-CSharp"><HintPath>..\..\BepInEx\interop\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+
+    <Reference Include="UnityEngine.CoreModule"><HintPath>..\..\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>..\..\BepInEx\interop\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>..\..\BepInEx\interop\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>..\..\BepInEx\interop\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>..\..\BepInEx\interop\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

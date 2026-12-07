@@ -1,0 +1,11 @@
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.csproj.AssemblyReference.cache
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.GeneratedMSBuildEditorConfig.editorconfig
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.AssemblyInfoInputs.cache
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.AssemblyInfo.cs
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.csproj.CoreCompileInputs.cache
+C:\Gal\ThornSin\_mods\ThornSinTweaks\bin\Release\ThornSinTweaks.runtimeconfig.json
+C:\Gal\ThornSin\_mods\ThornSinTweaks\bin\Release\ThornSinTweaks.dll
+C:\Gal\ThornSin\_mods\ThornSinTweaks\bin\Release\ThornSinTweaks.pdb
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.dll
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.pdb
+C:\Gal\ThornSin\_mods\ThornSinTweaks\obj\Release\ThornSinTweaks.genruntimeconfig.cache
